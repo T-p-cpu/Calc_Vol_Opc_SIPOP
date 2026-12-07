@@ -142,6 +142,18 @@ Utiliza uma trajetória de volatilidade diária dinâmica:
 \sigma = \sigma(t)
 ]
 A finalidade é avaliar se a utilização da dinâmica temporal da volatilidade melhora a precificação das opções em relação à abordagem de volatilidade constante.
+
+---
+
+PARTE 3 — Critérios de Ajuste dos Modelos de Volatilidade
+
+AIC, BIC e log-verossimilhança são calculadas para os quatro modelos GARCH (EGARCH-Normal, EGARCH-t, GJR-Normal, GJR-t), na aba parâmetros de cada planilha.
+
+---
+
+PARTE 4 — As Métricas de Acurácia Preditiva da Volatilidade Estimada
+
+MSE, MAE, QLIKE, Mincer-Zarnowitz e Diebold-Mariano calculadas para os quatro modelos GARCH mais o modelo HAR-RV.
 ---
 8. Modelos de Volatilidade Utilizados
 A precificação utiliza os resultados provenientes dos cinco modelos estimados na Parte 1:
