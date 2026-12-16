@@ -4,30 +4,19 @@ Versão: 2026
 ---
 PARTE 1 — Cálculo de Volatilidades Condicionais Estocásticas com Base na Volatilidade Diária do PLD
 1. Descrição Geral
-A Parte 1 do projeto tem como objetivo estimar a volatilidade condicional do Preço de Liquidação das Diferenças (PLD) para o Submercado Sudeste do Sistema Interligado Nacional (SIN).
-A estimação é realizada a partir das volatilidades diárias realizadas do PLD, utilizando cinco modelos de volatilidade:
-HAR-RV
-EGARCH
-GJR-GARCH
-EGARCH-t
-GJR-GARCH-t
-A arquitetura foi organizada em cinco códigos Python independentes, sendo um para cada modelo de volatilidade.
-Cada modelo gera, conforme sua especificação:
-volatilidade realizada do PLD;
-volatilidade diária estimada pelo modelo;
-volatilidade semanal;
-volatilidade mensal;
-volatilidade anual;
-volatilidades anualizadas correspondentes aos horizontes considerados.
+A Parte 1 do projeto tem como objetivo estimar a volatilidade condicional do Preço de Liquidação das Diferenças (PLD) para o Submercado Sudeste do Sistema Interligado Nacional (SIN). 
+A estimação é realizada a partir das volatilidades diárias realizadas do PLD, utilizando cinco modelos de volatilidade: HAR-RV EGARCH GJR-GARCH EGARCH-t GJR-GARCH-t. 
+A arquitetura foi organizada em cinco códigos Python independentes, sendo um para cada modelo de volatilidade. 
+Cada código fornce, conforme sua especificação: volatilidade realizada do PLD; volatilidade diária estimada pelo modelo; volatilidade semanal; volatilidade mensal; volatilidade anual; volatilidades anualizadas correspondentes aos horizontes considerados.
 ---
-2. Modelos de Volatilidade
+2. Modelos de Volatilidade Os cinco modelos utilizados são:
 Os cinco modelos utilizados são:
-Nº	Modelo	Descrição
-1	HAR-RV	Heterogeneous Autoregressive Realized Volatility
-2	EGARCH	Exponential GARCH com distribuição Normal
-3	GJR-GARCH	GJR-GARCH com distribuição Normal
-4	EGARCH-t	Exponential GARCH com distribuição Student-t
-5	GJR-GARCH-t	GJR-GARCH com distribuição Student-t
+Nº	 Modelo	 	Descrição	
+1 	HAR-RV 		Heterogeneous Autoregressive Realized Volatility 
+2 	EGARCH		Exponential GARCH com distribuição Normal 
+3	GJR-GARCH 		GJR-GARCH com distribuição Normal 
+4	EGARCH-t 		Exponential GARCH com distribuição Student-t 
+5 	GJR-GARCH-t 	GJR-GARCH com distribuição Student-t
 ---
 3. Requisitos de Pacotes Python
 Instale as dependências necessárias antes de executar os notebooks.
@@ -39,7 +28,7 @@ Para conversão automática dos relatórios DOCX para PDF:
 ```bash
 pip install docx2pdf
 ```
-A utilização do `docx2pdf` é recomendada principalmente em ambiente Windows com Microsoft Word disponível.
+A utilização do docx2pdf é recomendada principalmente em ambiente Windows com Microsoft Word disponível.
 ---
 4. Estrutura de Pastas
 ```text
@@ -123,20 +112,20 @@ PLD_volatilidades_HAR-RV.xlsx
 ```
 ---
 6. Observações Importantes — Parte 1
-As pastas dos cinco modelos são independentes.
-Cada pasta contém os respectivos dados de entrada necessários para a estimação do modelo.
-Os arquivos de preços do PLD utilizados como entrada devem permanecer na pasta correspondente ao modelo.
-Recomenda-se não alterar os nomes das colunas das planilhas de entrada sem realizar a correspondente atualização no código Python.
-As unidades das volatilidades devem ser verificadas antes da utilização na Parte 2, principalmente quanto à distinção entre decimal e percentual.
+As pastas dos cinco modelos são independentes. 
+Cada pasta contém os respectivos dados de entrada necessários para a estimação pelo  modelo. 
+Os arquivos de preços do PLD utilizados como entrada devem permanecer na pasta correspondente ao modelo. 
+Recomenda-se não alterar os nomes das colunas das planilhas de entrada sem realizar a correspondente atualização no código Python. 
+As unidades das volatilidades devem ser verificadas antes da utilização na Parte 2, principalmente quanto à distinção entre decimal e percentual. 
 Deve-se verificar também se a volatilidade utilizada está em escala diária, de horizonte ou anualizada, evitando incompatibilidade de escala na precificação.
 ---
-PARTE 2 — Precificação de Opções de Energia sobre o PLD via Monte Carlo e Modelos Avançados de Volatilidade
+PARTE 2 — Precificação de Opções de Energia sobre o PLD via Monte Carlo e Modelos Avançados de Volatilidade 
 7. Descrição Geral
-A Parte 2 implementa um pipeline completo para a precificação de opções CALL e PUT sobre o PLD utilizando o Método de Monte Carlo.
-São consideradas duas abordagens:
+A Parte 2 implementa um pipeline completo para a precificação de opções CALL e PUT sobre o PLD utilizando o Método de Monte Carlo. 
+São consideradas duas abordagens: 
 Opção A — Monte Carlo com Volatilidade Constante
-Utiliza uma volatilidade anualizada constante correspondente ao horizonte da opção.
-Opção B — Monte Carlo com Volatilidade Dinâmica
+Utiliza como entrada uma volatilidade anualizada constante. 
+Opção B — Monte Carlo com Volatilidade Dinâmica 
 Utiliza uma trajetória de volatilidade diária dinâmica:
 [
 \sigma = \sigma(t)
@@ -147,27 +136,30 @@ A finalidade é avaliar se a utilização da dinâmica temporal da volatilidade 
 
 PARTE 3 — Critérios de Ajuste dos Modelos de Volatilidade
 
-AIC, BIC e log-verossimilhança são calculadas para os quatro modelos GARCH (EGARCH-Normal, EGARCH-t, GJR-Normal, GJR-t), na aba parâmetros de cada planilha.
+As métricas AIC, BIC e log-verossimilhança são obtidas sobre os parâmetros dos quatro modelos GARCH (EGARCH-Normal, EGARCH-t, GJR-Normal, GJR-t), e disponibilizadas na aba parâmetros de planilha de cada mo
 
 ---
 
 PARTE 4 — As Métricas de Acurácia Preditiva da Volatilidade Estimada
 
-MSE, MAE, QLIKE, Mincer-Zarnowitz e Diebold-Mariano calculadas para os quatro modelos GARCH mais o modelo HAR-RV.
+As métricas são MSE, MAE, QLIKE, Mincer-Zarnowitz e Diebold-Mariano são obtidas sobre os resultados  da estimação pelos quatro modelos GARCH mais o modelo HAR-RV.
+
 ---
 8. Modelos de Volatilidade Utilizados
-A precificação utiliza os resultados provenientes dos cinco modelos estimados na Parte 1:
+A precificação utiliza os resultados provenientes dos cinco modelos estimados na Parte 1: 
 HAR-RV
 EGARCH
 GJR-GARCH
 EGARCH-t
 GJR-GARCH-t
+
 As séries produzidas pelos modelos podem incluir:
 volatilidade diária;
 volatilidade semanal;
 volatilidade mensal;
 volatilidade anual;
 volatilidade anualizada por horizonte.
+
 ---
 9. Horizontes das Opções
 Os horizontes considerados na precificação são:
@@ -259,6 +251,7 @@ padronização das colunas;
 verificação das séries;
 merge das volatilidades;
 geração da base consolidada utilizada pelos módulos posteriores.
+
 ---
 13.2 Módulo 02 — Monte Carlo com σ Constante — Opção A
 Execute:
@@ -276,8 +269,9 @@ RESULTADOS_MC_OPCAO_A/
 ├── Opcoes_MC_Constante_2024.xlsx
 └── Opcoes_MC_Constante_2019_2024_CONSOLIDADO.xlsx
 ```
-Função
+Função:
 Realiza a precificação das opções utilizando uma volatilidade anualizada constante para cada horizonte.
+
 ---
 13.3 Módulo 03 — Monte Carlo com σ Dinâmica — Opção B
 Execute:
@@ -295,12 +289,9 @@ RESULTADOS_MC_OPCAO_B/
 ├── Opcoes_MC_Dinamica_2024.xlsx
 └── Opcoes_MC_Dinamica_2019_2024_CONSOLIDADO.xlsx
 ```
-Função
-Realiza a precificação utilizando uma trajetória de volatilidade diária dinâmica, representada por:
-[
-\sigma(t)
-]
-para cada período de vida da opção.
+Função:
+Realiza a precificação utilizando uma trajetória de volatilidade diária dinâmica, representada por: sigma(t) para cada período de vida da opção.
+
 ---
 13.4 Módulo 04 — Cálculo das Métricas
 Execute:
@@ -343,6 +334,7 @@ DASHBOARDS/
 └── Dashboard_Opcoes_MC.xlsx
 ```
 O dashboard consolida os principais resultados da precificação e das métricas de desempenho.
+
 ---
 13.6 Módulo 06 — Heatmaps Avançados
 Execute:
@@ -370,6 +362,7 @@ diferenças entre anos;
 diferenças entre horizontes;
 diferenças entre CALL e PUT;
 diferenças entre Monte Carlo A e Monte Carlo B.
+
 ---
 13.7 Módulo 07 — Correlação entre Erro de Volatilidade e Erro das Opções
 Execute:
@@ -385,6 +378,7 @@ CORRELACAO_SIGMA/
 ```
 Objetivo
 Investigar se os erros associados às estimativas de volatilidade apresentam relação estatística com os erros observados na precificação das opções.
+
 ---
 13.8 Módulo 08 — Dashboard Interativo Plotly
 Execute:
@@ -397,6 +391,7 @@ DASHBOARDS/
 └── dashboard_plotly_opcoes_mc.html
 ```
 O arquivo HTML pode ser aberto diretamente em um navegador compatível.
+
 ---
 13.9 Módulo 09 — Relatório Final Unificado
 Execute:
@@ -410,6 +405,7 @@ RELATORIOS/
 └── Relatorio_Final_Opcoes_MC.pdf
 ```
 O arquivo PDF será produzido automaticamente apenas quando o ambiente possuir suporte adequado à conversão.
+
 ---
 14. Fluxo Geral do Projeto
 O fluxo completo pode ser representado da seguinte forma:
@@ -469,16 +465,17 @@ VOLATILIDADE REALIZADA
 ---
 15. Reprodutibilidade
 Para garantir a reprodutibilidade dos experimentos, recomenda-se:
-utilizar sempre a mesma base de preços do PLD;
-preservar os nomes e formatos das colunas;
-manter os parâmetros dos modelos documentados;
-registrar a versão dos pacotes Python utilizados;
-utilizar uma semente aleatória fixa nas simulações de Monte Carlo;
-manter constante o número de simulações quando forem realizadas comparações entre modelos;
-verificar as unidades das volatilidades antes da precificação;
-manter os mesmos períodos de início e vencimento para comparações entre modelos;
-não alterar os arquivos intermediários manualmente;
+utilizar sempre a mesma da base de preços do PLD; 
+preservar os nomes e formatos das colunas; 
+manter os parâmetros dos modelos documentados; 
+registrar a versão dos pacotes Python utilizados; 
+utilizar uma semente aleatória fixa nas simulações de Monte Carlo; 
+manter constante o número de simulações quando forem realizadas comparações entre modelos; 
+verificar as unidades das volatilidades antes da precificação (percentual ou decimal);
+manter os mesmos períodos de início e vencimento para comparações entre modelos; 
+não alterar os arquivos intermediários manualmente; 
 executar os módulos da Parte 2 na ordem estabelecida.
+
 Uma forma recomendada de registrar as dependências é:
 ```bash
 pip freeze > requirements.txt
