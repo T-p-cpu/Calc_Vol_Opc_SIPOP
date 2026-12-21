@@ -1,17 +1,12 @@
 # Calc_Vol_Opc_SIPOP — Como executar
-
-Projeto de cálculo de volatilidades condicionais do PLD (Submercado Sudeste)
-e de precificação de opções CALL/PUT via Monte Carlo, no âmbito do projeto SIPOP.
-
-Este guia explica como rodar **todo o projeto com um único comando**, usando o
-script mestre `executar_tudo.py`, e lista as ferramentas e versões utilizadas.
+Projeto de cálculo de volatilidades condicionais do PLD (Submercado Sudeste) e de precificação de opções CALL/PUT via Monte Carlo, no âmbito do projeto SIPOP.
+Este guia explica como rodar todo o projeto com um único comando, usando o script mestre executar_tudo.py`, e lista as ferramentas e versões utilizadas.
 
 ---
 
 ## 1. Visão geral do pipeline
 
-O repositório tem 8 notebooks Jupyter. O script mestre roda todos eles **na ordem
-de dependência**. Cada notebook grava os resultados **na sua própria pasta**.
+O repositório tem 8 notebooks Jupyter. O script mestre roda todos eles na ordem de dependência. Cada notebook grava os resultados na sua própria pasta**.
 
 | Etapa | Parte | Notebook | Onde ficam os resultados |
 |:-:|---|---|---|
@@ -20,12 +15,11 @@ de dependência**. Cada notebook grava os resultados **na sua própria pasta**.
 | 3 | Parte 1 · GJR-GARCH | `1-CALCULO_VOLATILIDADES/GJR/CALCULO_VOLATILIDADE_GJR.ipynb` | `1-CALCULO_VOLATILIDADES/GJR/` |
 | 4 | Parte 1 · EGARCH-t | `1-CALCULO_VOLATILIDADES/EGARCH-t/CALCULO_VOLATILIDADE_EGARCH_t.ipynb` | `1-CALCULO_VOLATILIDADES/EGARCH-t/` |
 | 5 | Parte 1 · GJR-GARCH-t | `1-CALCULO_VOLATILIDADES/GJR-t/CALCULO_VOLATILIDADE_GJR_t.ipynb` | `1-CALCULO_VOLATILIDADES/GJR-t/` |
-| 6 | Parte 3 · Critérios de ajuste (AIC, BIC, log-verossimilhança) | `CALC CRI AJUS EGARCH GJR/CALCULO_CRITERIOS_AJUSTE.ipynb` | `CALC CRI AJUS EGARCH GJR/` |
-| 7 | Parte 4 · Acurácia preditiva (MSE, MAE, QLIKE, Mincer-Zarnowitz, Diebold-Mariano) | `CALC MET ACURACIA PREDIT/CALCULO_METRICAS_ACURACIA_PREDITIVA.ipynb` | `CALC MET ACURACIA PREDIT/` |
+| 6 | Parte 1.1 · Critérios de ajuste (AIC, BIC, log-verossimilhança) | `CALC CRI AJUS EGARCH GJR/CALCULO_CRITERIOS_AJUSTE.ipynb` | `CALC CRI AJUS EGARCH GJR/` |
+| 7 | Parte 1.2 · Acurácia preditiva (MSE, MAE, QLIKE, Mincer-Zarnowitz, Diebold-Mariano) | `CALC MET ACURACIA PREDIT/CALCULO_METRICAS_ACURACIA_PREDITIVA.ipynb` | `CALC MET ACURACIA PREDIT/` |
 | 8 | Parte 2 · Opções via Monte Carlo (módulos 01 a 09) | `2-CALCULO_OPCOES/CALCULADOR_OPCOES.ipynb` | `2-CALCULO_OPCOES/RESULTADOS/` |
 
-Ao terminar a etapa 5, o script copia as 5 planilhas `Volatilidades_*_1W1M1Y.xlsx`
-da Parte 1 para `2-CALCULO_OPCOES/`. As etapas 7 e 8 usam essas planilhas como entrada.
+Após conclusão da etapa 5, o script copia as 5 planilhas `Volatilidades_1W1M1Y.xlsx` geradas pela Parte 1 para  a Parte 2-CALCULO_OPCOES. As etapas 7 e 8 utilizam estas planilhas como entrada.
 
 ```text
 Preços diários do PLD (.xlsx)
@@ -142,7 +136,7 @@ segundos cada. A etapa 8 leva uns 11 minutos, por causa do Monte Carlo com
 
 ### Passo 6 — Conferir os resultados
 
-Veja a seção 5 (*Resultados gerados*). Se alguma etapa falhar, abra o log dela
+Veja a seção 5 (*Resultados gerados*). Se alguma etapa falhar, abra seu log dela
 em `_execucao/logs/`.
 
 ---
